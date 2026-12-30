@@ -29,6 +29,7 @@ Second, there is only ring. So each process may receive messages for 'p' or 'q' 
 Due: 2019/May/22, 00:05
 
 * For example:
+
 ```bash
     $ ./a.out 5
     I am 18149
@@ -363,5 +364,4 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
-
 ```

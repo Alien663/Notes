@@ -170,6 +170,7 @@ P1    |f|
 ```
 
 **2. create new pipe and fork P2**
+
 ```c
 for (i = 1; i < nprocs;  i++) {         /* create the remaining processes */
     if (pipe (fd) == -1) {
@@ -192,6 +193,7 @@ P1    |f|     P2   |f|
 ```
 
 **3. change P1.STDOUT and P2.STDIN to new pipe**
+
 ```c
 if (childpid > 0)               /* for parent process, reassign stdout */
     error = dup2(fd[1], STDOUT_FILENO);
@@ -254,6 +256,7 @@ P1    |f|     P2     |f|
 2. 順逆時針屬於不同pipe，要分別獨立建立與使用
 
 因此我們要稍微改一下範例程式碼一開始的變數宣告:
+
 ```c
 pid_t childpid;
 int cw[2], acw[2];                  //順逆時針各自的pipe
@@ -263,6 +266,7 @@ int nprocs;
 ```
 
 再來是for loop前的pipe建立，要注意這邊需要保留初始pipe的順時針IN給最後一個process串接，逆時針則是OUT
+
 ```c
 pipe(cw);
 pipe(acw);
@@ -273,6 +277,7 @@ acw_out = acw[1];
 ```
 
 for迴圈裡面要做的事情就比較簡單了，先是加上建立逆時針的pipe
+
 ```c
 if (pipe(cw) == -1 || pipe(acw) == -1) {
     fprintf(stderr, "[%ld]:failed to create pipe %d: %s\n", (long)getpid(), i, strerror(errno));
@@ -281,6 +286,7 @@ if (pipe(cw) == -1 || pipe(acw) == -1) {
 ```
 
 最後是設定pipe通道，由於不是用STDIN/STDOUT，直接assign變數既可，要注意順逆時針的通道設定是相反的
+
 ```c
 if (childpid > 0){    // parent process reassign clockwsie out and anti-clockwise in
     cw_out = cw[1];   // clockwise write to child

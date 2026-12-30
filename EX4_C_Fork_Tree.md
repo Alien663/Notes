@@ -6,7 +6,7 @@
 
 ## Fork Sample
 
-```cpp=
+```c
 #include <stdio.h>
 #include <unistd.h>
 
@@ -68,7 +68,7 @@ digraph hierarchy {
 2. for loop一代一代去生小孩
 
 程式碼寫出來會像下面這樣
-```cpp=
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -90,7 +90,7 @@ void main(int argc, char *argv[]) {
 ```
 
 接下來，就要開始設計最難的生小孩機制了，先來個毫無限制的版本，模仿最一開始的範例來做
-```cpp=
+```c
 for(int j=0;j<the_input;j++){
     pid_t pid;
     pid = fork();
@@ -101,7 +101,7 @@ for(int j=0;j<the_input;j++){
 
 1. 剛出生的小孩可不會生小孩，所以剛出生的小孩要等到下一代再來
 
-```cpp=
+```c
 for(int j=0;j<the_input;j++){
     pid_t pid;
     pid = fork();
@@ -114,7 +114,8 @@ for(int j=0;j<the_input;j++){
 ```
 
 2. 由於是跑for loop，因此當我這代要生小孩時，我的parents也會參與進來，也會接收到這代要生幾個小孩，這是我們不想要的，因此首先要排除parents生grant children的狀況(`i = argc`)
-```cpp=
+
+```c
 for(int j=0;j<the_input;j++){
     pid_t pid;
     pid = fork();
@@ -129,7 +130,8 @@ for(int j=0;j<the_input;j++){
 }
 ```
 3. 我這代在生小孩時，希望只有老大(最左邊)可以生，因此會需要上一代人保留紀錄，告訴我誰可以生小孩(想像成雙胞胎，你的父母或上一代人不告知的情況下怎麼可能知道誰是老大?)。
-```cpp=
+
+```c
 int isTheFirst = 1;
 if(isTheFirst){
     for(int j=0;j<the_input;j++){
@@ -148,7 +150,8 @@ if(isTheFirst){
 ```
 
 5. 接下來就要紀錄誰是老大了，但問題是j是在for loop內宣告的，break後根本沒有辦法找到原本的j，因此要把j的宣告位置移到for loop外，然後在children break之後判斷。
-```cpp=
+
+```c
 int isTheFirst = 1;
 int j=0;
 if(isTheFirst){
@@ -169,7 +172,8 @@ if(isTheFirst){
 ```
 
 6. 到這裡，Fork Tree的部分就差不多結束了，將code整理一下，並加上wait(null)，控制每個process生小孩的順序後，完整程式碼如下：
-```cpp=
+
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>

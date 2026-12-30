@@ -55,7 +55,7 @@ For example, to kill a process which pid is 12011 with signal 15, you can type '
 
 
 ## Sample Code(USP-982)
-```cpp=
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -112,7 +112,7 @@ newborn:
 3. unix雙視窗使用，kill process語法
 
 ## Answer
-```cpp=
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>

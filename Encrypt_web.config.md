@@ -19,7 +19,7 @@
 > IIS Website : TestEncryptConfig
 
 ### Web.config
-```xml=
+```xml
 <configuration>
   <appSettings>
     <add key="webpages:Version" value="3.0.0.0" />
@@ -62,7 +62,7 @@ namespace TestConfigEncrypt.Controllers
 
 ## Script and Settings
 ### Server A
-```powershell=
+```powershell
 # go under the path of aspnet_regiis.exe
 $Programs = @()
 $ProgramName = 'aspnet_regiis.exe'
@@ -87,7 +87,7 @@ cd $Programs[$Programs.count-1].replace('aspnet_regiis.exe', '')
 
 
 首先，假設我們將Server A上的MyCustomKeys.xml也同樣複製到Server B的D槽中，也命名為MyCustomKeys.xml
-```powershell=
+```powershell
 # go under the path of aspnet_regiis.exe
 $Programs = @()
 $ProgramName = 'aspnet_regiis.exe'
@@ -102,7 +102,7 @@ cd $Programs[$Programs.count-1].replace('aspnet_regiis.exe', '')
 
 為web.config加上設定，使其可以被加解密
 之後指令會根據web.config裡面的Provider去尋找Key，並執行加解密
-```xml=
+```xml
 <configProtectedData defaultProvider="MyProtectedProvider">
     <providers>
       <add name= "MyProtectedProvider"
@@ -114,7 +114,7 @@ cd $Programs[$Programs.count-1].replace('aspnet_regiis.exe', '')
 ```
 
 加密web.config，注意前面web.config新增的Provider名稱要對上，以及IIS App Pool也要給予權限
-```powershell=
+```powershell
 # 4. 並執行Encrypt指令，加密web.config
 ./aspnet_regiis.exe -pef appSettings "D:\Test\AppConfig\TestConfigEncrypt" -prov "MyProtectedProvider" 
 
@@ -123,12 +123,12 @@ cd $Programs[$Programs.count-1].replace('aspnet_regiis.exe', '')
 ```
 
 web.config解密
-```powershell=
+```powershell
 ./aspnet_regiis.exe -pdf appSettings "D:\Test\AppConfig\TestConfigEncrypt"
 ```
 ## Result
 再次打開web.config，可以看到結果如下，已經是加密完的結果了
-```xml=
+```xml
 <configuration>
     <appSettings configProtectionProvider="MyProtectedProvider">
         <EncryptedData Type="http://www.w3.org/2001/04/xmlenc#Element" xmlns="http://www.w3.org/2001/04/xmlenc#">
@@ -166,7 +166,7 @@ IIS架站情況下，如果沒有給予App Pool權限
 
 
 ## My Code(deploy automatically)
-```powershell=
+```powershell
 # auto get server full name
 $names = @("computername1", "computername2", "computername3")
 $servers = @()

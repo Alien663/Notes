@@ -66,7 +66,7 @@ digraph hierarchy {
 
 
 #### sample code(exercise 2 (usp-982))
-```cpp=
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -126,7 +126,7 @@ We can know somthing in the hint :
 ### First Step : Stop the fork tree and Who is root ?
 We need to stop the process after it was builded. So add some code after the `fprintf`, let leaf pause and node wait.
 
-```cpp=34
+```c
 cid = fork();
 if( cid == 0 ){
     t_end  = t_begin + j - 1;
@@ -139,7 +139,7 @@ if( cid == 0 ){
     
 ```
 
-```cpp=45
+```c
 fprintf(stderr, "I'm %c, my pid=%d, and my ppid=%d\n", label, getpid(), getppid());
 
 if(cid == 0) puse(); // cid == 0 => leaf
@@ -151,7 +151,7 @@ else while(wait(NULL) != -1); // cid != 0 => node
 Now the process can stop after beening builded, we need to know which process is root.
 
 Add a parameter with default 0 to record generation, every generation will add one time. And the root will be the 0 generation.
-```cpp=35
+```c
     if( fork() == 0 ){
         generation++;
         t_end  = t_begin + j - 1;
@@ -177,7 +177,7 @@ The result is :
 It's very trouble to kill all process after every test. So we will add the pipe from root to leaf to break process first, then program the ack and POST
 
 First, add code logic without real action(print out first).
-```cpp=45
+```c
 fprintf(stderr, "I'm %c, my pid=%d, and my ppid=%d\n", label, getpid(), getppid());
 while(1){
     if(generation == 0) printf("I'm root, I will get ch from stdin\n"); // mark it, replace with right code latter
@@ -202,7 +202,7 @@ We need several write side to child and one read site from parent
 3. child close the write side of pipe
 4. parent store write side of pipe into array and close the read side
 
-```cpp=27
+```c
 int children[10]; // for parent to record children
 int parent_pipe[1]; // for child to record parent
 .
@@ -255,7 +255,7 @@ Now, we know how to make a one way pipe from root to leaf. Next step is do it ag
 
 Finally, the code will like bellow : 
 #### Answer
-```cpp=
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
